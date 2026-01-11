@@ -22,6 +22,7 @@ public class UserDTO {
     private String mobileNumber;
     private String email;
     private String password;
+    private String address;
 
     @JsonFormat(pattern = "dd-MM-yyyy HH:mm:ss")
     private LocalDateTime createdAt;

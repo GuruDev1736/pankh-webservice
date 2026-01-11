@@ -105,7 +105,6 @@ public class AuthController {
         return ResponseEntity.ok(new ApiResponse<>("200", "User Created Successfully", createdUser));
     }
 
-
     private void doAuthenticate(String mobileNumber, String password) {
         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(mobileNumber, password);
         try {
