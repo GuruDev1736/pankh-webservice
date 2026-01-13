@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class UserDTO {
 
-    private long id;
+    private Long id;
 
     private String firstName;
     private String lastName;
