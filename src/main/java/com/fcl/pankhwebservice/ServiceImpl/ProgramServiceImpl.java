@@ -10,6 +10,7 @@ import com.fcl.pankhwebservice.Respository.UserRepo;
 import com.fcl.pankhwebservice.Service.ProgramService;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ModelMap;
 
 import java.util.List;
@@ -110,6 +111,7 @@ public class ProgramServiceImpl implements ProgramService {
     }
 
     @Override
+    @Transactional
     public void deleteProgram(Long programId) {
         Program program = programRepo.findById(programId)
                 .orElseThrow(() -> new ResourceNotFoundException("Program", "id", programId));
