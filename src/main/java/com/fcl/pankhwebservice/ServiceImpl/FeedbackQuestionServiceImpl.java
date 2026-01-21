@@ -67,6 +67,7 @@ public class FeedbackQuestionServiceImpl implements FeedbackQuestionService {
 
     }
 
+    @Transactional(readOnly = true)
     @Override
     public FeedbackQuestionDTO updateFeedbackQuestion(Long feedbackQuestionId, FeedbackQuestionDTO feedbackQuestionDTO , Long parentQuestionId , Long triggerOptionId) {
         FeedbackQuestion question = feedbackQuestionRepo.findById(feedbackQuestionId)
