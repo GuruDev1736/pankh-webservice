@@ -25,4 +25,5 @@ public class FeedbackOption {
     private String optionText;
     private String optionValue;
     private Integer orderNo;
+    private boolean active;
 }
