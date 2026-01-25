@@ -67,7 +67,7 @@ public class FeedbackQuestionServiceImpl implements FeedbackQuestionService {
 
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     @Override
     public FeedbackQuestionDTO updateFeedbackQuestion(Long feedbackQuestionId, FeedbackQuestionDTO feedbackQuestionDTO , Long parentQuestionId , Long triggerOptionId) {
         FeedbackQuestion question = feedbackQuestionRepo.findById(feedbackQuestionId)
@@ -111,6 +111,7 @@ public class FeedbackQuestionServiceImpl implements FeedbackQuestionService {
                 .toList();
     }
 
+    @Transactional
     @Override
     public void deleteFeedbackQuestion(Long feedbackQuestionId) {
         FeedbackQuestion question = feedbackQuestionRepo.findById(feedbackQuestionId)

@@ -15,6 +15,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -124,10 +126,18 @@ public class UserServiceImpl implements UserService {
     public void deleteUser(Long userId) {
         try {
             User user = userRepo.findById(userId).orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
+            user.setRoles(null);
+            user.setPrograms(null);
             userRepo.save(user);
-            userRepo.deleteById(userId);
+            userRepo.delete(user);
         } catch (DataIntegrityViolationException ex) {
-            throw new ErrorException("User cannot be deleted because bookings are linked to this user.");
+            throw new ErrorException("User cannot be deleted because Entity are linked to this user.");
         }
+    }
+
+    @Override
+    public List<UserDTO> getAllUsers() {
+        List<User> users = userRepo.findAll();
+        return users.stream().map(user -> modelMapper.map(user, UserDTO.class)).toList();
     }
 }

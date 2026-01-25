@@ -21,6 +21,7 @@ public class FeedbackQuestionDTO {
     private Long id;
     private String questionText;
     private FeedbackQuestion.QuestionType questionType;
+    private Long triggerOptionId;
     private Integer orderNo;
     private Boolean active;
     private Set<FeedbackOptionDTO> options;
