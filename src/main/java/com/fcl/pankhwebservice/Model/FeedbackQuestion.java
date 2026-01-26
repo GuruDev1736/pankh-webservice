@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -43,10 +44,10 @@ public class FeedbackQuestion {
     private boolean active;
 
     @OneToMany(mappedBy = "question", cascade = CascadeType.ALL)
-    private List<FeedbackOption> options;
+    private Set<FeedbackOption> options;
 
     @OneToMany(mappedBy = "parentQuestion")
-    private List<FeedbackQuestion> subQuestions;
+    private Set<FeedbackQuestion> subQuestions;
 
 
     public enum QuestionType {

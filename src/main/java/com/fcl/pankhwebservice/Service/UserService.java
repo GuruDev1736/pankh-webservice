@@ -4,6 +4,8 @@ package com.fcl.pankhwebservice.Service;
 import com.fcl.pankhwebservice.DTO.UserDTO;
 import com.fcl.pankhwebservice.Model.User;
 
+import java.util.List;
+
 public interface UserService {
     UserDTO createSuperAdmin(UserDTO userDTO);
 
@@ -24,4 +26,6 @@ public interface UserService {
     UserDTO updateUser(Long userId, UserDTO userDTO);
 
     void deleteUser(Long userId);
+
+    List<UserDTO> getAllUsers();
 }

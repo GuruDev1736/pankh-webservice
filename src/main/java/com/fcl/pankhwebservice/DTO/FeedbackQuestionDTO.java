@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -20,10 +21,9 @@ public class FeedbackQuestionDTO {
     private Long id;
     private String questionText;
     private FeedbackQuestion.QuestionType questionType;
-//    private FeedbackQuestion parentQuestion;
-//    private FeedbackOption triggerOption;
+    private Long triggerOptionId;
     private Integer orderNo;
-    private boolean active;
-    private List<FeedbackOptionDTO> options;
-    private List<FeedbackQuestionDTO> subQuestions;
+    private Boolean active;
+    private Set<FeedbackOptionDTO> options;
+    private Set<FeedbackQuestionDTO> subQuestions;
 }

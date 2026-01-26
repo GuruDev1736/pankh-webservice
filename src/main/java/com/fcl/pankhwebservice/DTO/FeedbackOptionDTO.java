@@ -13,8 +13,8 @@ import lombok.Setter;
 @NoArgsConstructor
 public class FeedbackOptionDTO {
     private Long id;
-//    private FeedbackQuestion question;
     private String optionText;
     private String optionValue;
     private Integer orderNo;
+    private boolean active = true;
 }
